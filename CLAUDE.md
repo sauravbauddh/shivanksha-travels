@@ -16,8 +16,8 @@ PR descriptions, and nothing that needs a manual step in the code to work.
 
 ## How the site works
 - Next.js 16 App Router + React 19, deployed on Vercel. Content from Sanity (project `0muuucbu`, dataset `production`).
-- **Hindi at `/`, English at `/en`.** Internally everything lives in `src/app/[lang]/`; `src/proxy.ts` rewrites `/x` → `/hi/x`
-  and redirects `/hi/x` → `/x`. Use `localePath(lang, '/path')` for every internal link, `tr(lang, hi, en)` for strings.
+- **English at `/`, Hindi at `/hi`** (Saurav, 25 Dec 2026: English is the default). Internally everything lives in
+  `src/app/[lang]/`; `src/proxy.ts` rewrites `/x` → `/en/x` and redirects `/en/x` → `/x` (the old English address). Use `localePath(lang, '/path')` for every internal link, `tr(lang, hi, en)` for strings.
 - Styling is plain CSS in `src/app/globals.css` (from the approved design). No Tailwind. Fonts: Eczar (headings), Poppins (body).
   Hindi line heights are set with `:lang(hi)` rules; keep them (lines overlapped before).
 - Sanity can be unreachable (local builds): `src/lib/content.ts` returns empty data and pages still render.
@@ -43,7 +43,7 @@ add it to `STATIC` in `src/app/sitemap.ts`, to `NAV` if it belongs in the menu, 
 
 ## SEO rules (the tests enforce most of these)
 - One `<h1>` per page; title 10–110 chars; meta description over 40 chars; canonical = the page's own URL on `https://www.shivankshatravels.in`.
-- hreflang `hi-IN`, `en-IN`, `x-default` (Hindi) on every page, via `pageMeta`.
+- hreflang `hi-IN`, `en-IN`, `x-default` (English) on every page, via `pageMeta`.
 - Every image has `alt` (empty only for decoration). Use `<Img>` (`src/components/site/Img.tsx`), never a raw `<img>`, so images are resized.
 - No horizontal scroll at phone width. WhatsApp and call links on every page.
 - Licensed Commons photos must stay credited on `/photo-credits` (CC BY / BY-SA licences require it).

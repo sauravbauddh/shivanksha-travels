@@ -1,23 +1,24 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-// Hindi is served at the root (/packages), English under /en (/en/packages).
-// Internally both map to app/[lang]/..., so the root is rewritten to /hi/...
+// English is served at the root (/packages), Hindi under /hi (/hi/packages).
+// Internally both map to app/[lang]/..., so the root is rewritten to /en/...
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // One public URL per page: /hi/... is never linked, so send it to the root.
-  if (pathname === '/hi' || pathname.startsWith('/hi/')) {
+  // One public URL per page: /en/... is never linked (it was the English address
+  // until Dec 2026), so send it to the root.
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(3) || '/';
     return NextResponse.redirect(url, 308);
   }
 
-  if (pathname === '/en' || pathname.startsWith('/en/')) {
+  if (pathname === '/hi' || pathname.startsWith('/hi/')) {
     return NextResponse.next();
   }
 
   const url = request.nextUrl.clone();
-  url.pathname = `/hi${pathname === '/' ? '' : pathname}`;
+  url.pathname = `/en${pathname === '/' ? '' : pathname}`;
   url.search = search;
   return NextResponse.rewrite(url);
 }

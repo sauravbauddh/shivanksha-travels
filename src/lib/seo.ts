@@ -30,7 +30,7 @@ export function pageMeta(opts: {
     description: desc,
     alternates: {
       canonical: url,
-      languages: { 'hi-IN': hi, 'en-IN': en, 'x-default': hi },
+      languages: { 'hi-IN': hi, 'en-IN': en, 'x-default': en },
     },
     openGraph: {
       type: 'website',

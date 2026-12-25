@@ -40,7 +40,8 @@ const nextConfig: NextConfig = {
       },
       ...Object.entries(OLD_DESTINATIONS).flatMap(([slug, to]) => [
         { source: `/destinations/${slug}`, destination: to, permanent: true },
-        { source: `/en/destinations/${slug}`, destination: `/en${to}`, permanent: true },
+        { source: `/en/destinations/${slug}`, destination: to, permanent: true },
+        { source: `/hi/destinations/${slug}`, destination: `/hi${to}`, permanent: true },
       ]),
       { source: '/package-demo', destination: '/packages', permanent: true },
     ];

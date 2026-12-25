@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { canonical, en, STATIC_PAGES } from './routes';
+import { canonical, hi, STATIC_PAGES } from './routes';
 
 const NOINDEX = ['/privacy', '/terms', '/refund']; // draft text until confirmed (content/policies.ts)
 
 for (const path of STATIC_PAGES) {
   for (const lang of ['hi', 'en'] as const) {
-    const url = lang === 'hi' ? path : en(path);
+    const url = lang === 'en' ? path : hi(path);
 
     test(`${url} renders, has correct SEO tags and no errors`, async ({ page }) => {
       const errors: string[] = [];
@@ -73,16 +73,16 @@ for (const path of STATIC_PAGES) {
 test('unknown pages give a styled 404 in the right language', async ({ page }) => {
   let res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1 span:visible')).toHaveText('यह पेज नहीं मिला');
-  res = await page.goto('/en/no-such-page');
-  expect(res?.status()).toBe(404);
   await expect(page.locator('h1 span:visible')).toHaveText('This page was not found');
+  res = await page.goto('/hi/no-such-page');
+  expect(res?.status()).toBe(404);
+  await expect(page.locator('h1 span:visible')).toHaveText('यह पेज नहीं मिला');
   res = await page.goto('/destinations/not-a-place');
   expect(res?.status()).toBe(404);
 });
 
-test('/hi/... redirects to the root so each page has one URL', async ({ request }) => {
-  const res = await request.get('/hi/packages', { maxRedirects: 0 });
+test('/en/... (the old English address) redirects to the root so each page has one URL', async ({ request }) => {
+  const res = await request.get('/en/packages', { maxRedirects: 0 });
   expect(res.status()).toBe(308);
   expect(res.headers()['location']).toMatch(/\/packages$/);
 });
@@ -101,14 +101,14 @@ test('old URLs redirect to their new pages', async ({ request }) => {
 test('sitemap and robots are valid', async ({ request }) => {
   const sm = await (await request.get('/sitemap.xml')).text();
   expect(sm).toContain('<urlset');
-  for (const p of ['/packages', '/destinations/kedarnath', '/en/gallery']) expect(sm).toContain(`https://www.shivankshatravels.in${p}<`);
+  for (const p of ['/packages', '/destinations/kedarnath', '/hi/gallery']) expect(sm).toContain(`https://www.shivankshatravels.in${p}<`);
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('Sitemap: https://www.shivankshatravels.in/sitemap.xml');
 });
 
 test('no internal link is broken', async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const p of ['/', '/en', '/packages', '/destinations', '/gallery']) {
+  for (const p of ['/', '/hi', '/packages', '/destinations', '/gallery']) {
     await page.goto(p, { waitUntil: 'domcontentloaded' });
     for (const href of await page.locator('a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
       seen.add(href.split('#')[0]);
@@ -142,7 +142,7 @@ test('every page in the sitemap loads with one H1 and a self canonical', async (
 test('no broken photos on the main pages', async ({ page, request }) => {
   test.setTimeout(300_000);
   const xml = await (await request.get('/sitemap.xml')).text();
-  const pkg = [...xml.matchAll(/<loc>[^<]*?(\/packages\/[^<]+)<\/loc>/g)].map((m) => m[1]).find((p) => !p.startsWith('/en'));
+  const pkg = [...xml.matchAll(/<loc>[^<]*?(\/packages\/[^<]+)<\/loc>/g)].map((m) => m[1]).find((p) => !p.startsWith('/hi'));
   for (const path of ['/', '/packages', '/gallery', '/destinations/kedarnath', ...(pkg ? [pkg] : [])]) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     // Bring lazy photos into view, then wait for them.

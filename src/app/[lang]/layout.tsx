@@ -6,7 +6,7 @@ import { Hydrated } from '@/components/site/Hydrated';
 import { JsonLd, travelAgencyLd } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/config/site';
 import { getPackages } from '@/lib/content';
-import { LANGS, isLang, tr } from '@/lib/i18n';
+import { DEFAULT_LANG, LANGS, isLang, tr } from '@/lib/i18n';
 import '../globals.css';
 
 const eczar = Eczar({
@@ -46,7 +46,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
   // On a rewritten 404 Next can pass the first path segment as lang (e.g. "nope"), so fall back
   // to Hindi rather than throw, or the 404 page itself would fail to render.
   const raw = (await params).lang;
-  const lang = isLang(raw) ? raw : 'hi';
+  const lang = isLang(raw) ? raw : DEFAULT_LANG;
   const packages = await getPackages();
   return (
     <html lang={lang} className={`${eczar.variable} ${poppins.variable}`}>
