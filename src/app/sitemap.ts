@@ -1,70 +1,45 @@
+import { POLICIES_CONFIRMED } from '@/content/policies';
 import type { MetadataRoute } from 'next';
-import { getAllPackages, getAllBlogPosts } from '@/lib/sanity/queries';
+import { SITE_URL } from '@/config/site';
+import { DESTINATIONS } from '@/content/data';
+import { getPackages } from '@/lib/content';
+import { localePath } from '@/lib/i18n';
+
+const STATIC: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+  { path: '/', priority: 1, freq: 'weekly' },
+  { path: '/packages', priority: 0.9, freq: 'weekly' },
+  { path: '/destinations', priority: 0.8, freq: 'monthly' },
+  { path: '/gallery', priority: 0.6, freq: 'monthly' },
+  { path: '/reviews', priority: 0.6, freq: 'weekly' },
+  { path: '/contact', priority: 0.6, freq: 'yearly' },
+  // Policy pages join the sitemap once their draft text is confirmed (see content/policies.ts).
+  ...(POLICIES_CONFIRMED
+    ? ([
+        { path: '/privacy', priority: 0.2, freq: 'yearly' },
+        { path: '/terms', priority: 0.2, freq: 'yearly' },
+        { path: '/refund', priority: 0.2, freq: 'yearly' },
+      ] as const)
+    : []),
+  { path: '/photo-credits', priority: 0.1, freq: 'yearly' },
+];
+
+// Each page is listed once per language, with hreflang alternates pointing at both.
+function entries(path: string, priority: number, freq: MetadataRoute.Sitemap[number]['changeFrequency'], lastModified?: string) {
+  const languages = { 'hi-IN': SITE_URL + localePath('hi', path), 'en-IN': SITE_URL + localePath('en', path) };
+  return (['hi', 'en'] as const).map((lang) => ({
+    url: SITE_URL + localePath(lang, path),
+    lastModified: lastModified ? new Date(lastModified) : undefined,
+    changeFrequency: freq,
+    priority,
+    alternates: { languages },
+  }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://shivankshatravels.in';
-
-  // Static pages
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/packages`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/destinations`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
+  const packages = await getPackages();
+  return [
+    ...STATIC.flatMap((s) => entries(s.path, s.priority, s.freq)),
+    ...packages.flatMap((p) => entries(`/packages/${p.slug}`, 0.8, 'monthly', p.updatedAt)),
+    ...DESTINATIONS.flatMap((d) => entries(`/destinations/${d.slug}`, 0.7, 'monthly')),
   ];
-
-  try {
-    // Fetch dynamic content
-    const packages = await getAllPackages();
-    const blogPosts = await getAllBlogPosts();
-
-    // Package pages
-    const packagePages = packages.map((pkg: { slug: { current: string } }) => ({
-      url: `${baseUrl}/packages/${pkg.slug.current}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    }));
-
-    // Blog pages
-    const blogPages = blogPosts.map(
-      (post: { slug: { current: string }; publishedAt: string }) => ({
-        url: `${baseUrl}/blog/${post.slug.current}`,
-        lastModified: new Date(post.publishedAt),
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-      })
-    );
-
-    return [...staticPages, ...packagePages, ...blogPages];
-  } catch (error) {
-    console.error('Error generating sitemap:', error);
-    // Return static pages if dynamic fetch fails
-    return staticPages;
-  }
 }

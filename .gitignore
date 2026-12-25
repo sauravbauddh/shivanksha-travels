@@ -43,6 +43,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/DEVELOPMENT.md
-/SETUP.md
 /scripts
+/dist
+.idea/
+/test-results
+/playwright-report
+/blob-report
