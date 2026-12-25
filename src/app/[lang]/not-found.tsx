@@ -18,10 +18,10 @@ export default function NotFound() {
           <span className="nf-en" lang="en">Lost the way? Let us take you back home.</span>
         </p>
         <div className="ctas">
-          <Link className="btn b-line nf-hi" href="/">
+          <Link className="btn b-line nf-hi" href="/hi">
             होम पेज
           </Link>
-          <Link className="btn b-line nf-en" href="/en">
+          <Link className="btn b-line nf-en" href="/">
             Home page
           </Link>
           <a className="btn b-wa" href={WA_HREF}>

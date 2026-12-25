@@ -1,6 +1,6 @@
 # Shivanksha Travels website
 
-Live: https://www.shivankshatravels.in (Hindi) · https://www.shivankshatravels.in/en (English)
+Live: https://www.shivankshatravels.in (English) · https://www.shivankshatravels.in/hi (Hindi)
 
 Char Dham and Uttarakhand yatra website for Shivanksha Travels, Dehradun.
 

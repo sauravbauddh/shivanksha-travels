@@ -18,8 +18,8 @@ test('phone menu opens and closes', async ({ page, isMobile }) => {
 
 test('language switch keeps the same page', async ({ page }) => {
   await open(page, '/destinations/kedarnath');
-  await page.locator('a[hreflang="en"]:visible').first().click();
-  await expect(page).toHaveURL(/\/en\/destinations\/kedarnath$/);
+  await page.locator('a[hreflang="hi"]:visible').first().click();
+  await expect(page).toHaveURL(/\/hi\/destinations\/kedarnath$/);
 });
 
 test('gallery viewer opens, steps and closes with the keyboard', async ({ page }) => {
@@ -33,7 +33,7 @@ test('gallery viewer opens, steps and closes with the keyboard', async ({ page }
 });
 
 test('destination filter chips hide other categories', async ({ page }) => {
-  await open(page, '/destinations');
+  await open(page, '/hi/destinations');
   await page.getByRole('button', { name: 'हिमाचल' }).click();
   await expect(page.locator('.dcard:visible')).toHaveCount(1);
   await page.getByRole('button', { name: 'सभी' }).click();
@@ -42,7 +42,7 @@ test('destination filter chips hide other categories', async ({ page }) => {
 
 test('contact form opens WhatsApp with the message filled in', async ({ page, context }) => {
   await context.route('https://wa.me/**', (r) => r.fulfill({ body: 'ok' })); // never contact WhatsApp from tests
-  await open(page, '/en/contact');
+  await open(page, '/contact');
   await page.getByLabel('Your name').fill('Test Yatri');
   const popup = context.waitForEvent('page');
   await page.getByRole('button', { name: 'Send on WhatsApp' }).click();

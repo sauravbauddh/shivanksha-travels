@@ -9,7 +9,7 @@ import type { Lang } from '@/content/types';
 import { NAV, localePath, pick, tr } from '@/lib/i18n';
 import { MenuIcon, WaIcon } from './icons';
 
-/** Language-neutral path ("/packages/x") from the browser path ("/en/packages/x" or "/packages/x"). */
+/** Language-neutral path ("/packages/x") from the browser path ("/hi/packages/x" or "/packages/x"). */
 function neutral(pathname: string) {
   const p = pathname.replace(/^\/(en|hi)(?=\/|$)/, '');
   return p === '' ? '/' : p;

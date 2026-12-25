@@ -1,7 +1,7 @@
 import type { Bi, Lang } from '@/content/types';
 
 export const LANGS: Lang[] = ['hi', 'en'];
-export const DEFAULT_LANG: Lang = 'hi';
+export const DEFAULT_LANG: Lang = 'en';
 
 export const isLang = (v: string): v is Lang => (LANGS as string[]).includes(v);
 
@@ -10,11 +10,11 @@ export const tr = (lang: Lang, hi: string, en: string) => (lang === 'hi' ? hi : 
 export const pick = (lang: Lang, b?: Bi | string | null) =>
   !b ? '' : typeof b === 'string' ? b : b[lang] || b.en;
 
-/** Public URL path for a language. Hindi lives at the root, English under /en. */
+/** Public URL path for a language. English lives at the root, Hindi under /hi. */
 export const localePath = (lang: Lang, path = '/') => {
   const clean = path.startsWith('/') ? path : `/${path}`;
-  if (lang === 'hi') return clean;
-  return clean === '/' ? '/en' : `/en${clean}`;
+  if (lang === DEFAULT_LANG) return clean;
+  return clean === '/' ? `/${lang}` : `/${lang}${clean}`;
 };
 
 export const NAV: { path: string; label: Bi }[] = [

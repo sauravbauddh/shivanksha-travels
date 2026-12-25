@@ -224,7 +224,7 @@ export default async function PackagePage({ params }: PageProps<'/[lang]/package
             inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
             image: photos.map((x) => (x.src.startsWith('http') ? x.src : SITE_URL + x.src)),
             touristType: ['Families', 'Pilgrims', 'Groups'],
-            provider: { '@type': 'TravelAgency', name: 'Shivanksha Travels', url: absUrl('hi', '/') },
+            provider: { '@type': 'TravelAgency', name: 'Shivanksha Travels', url: absUrl('en', '/') },
             ...(places.length && {
               itinerary: {
                 '@type': 'ItemList',

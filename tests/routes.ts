@@ -1,4 +1,4 @@
-// Every public page, as Hindi path (root). English is the same path under /en.
+// Every public page, as English path (root). Hindi is the same path under /hi.
 // When you add a page, add it here so the checks cover it.
 export const STATIC_PAGES = [
   '/',
@@ -17,5 +17,5 @@ export const STATIC_PAGES = [
 ];
 
 export const SITE = 'https://www.shivankshatravels.in';
-export const en = (p: string) => (p === '/' ? '/en' : `/en${p}`);
-export const canonical = (p: string, lang: 'hi' | 'en') => SITE + (lang === 'hi' ? (p === '/' ? '' : p) : en(p));
+export const hi = (p: string) => (p === '/' ? '/hi' : `/hi${p}`);
+export const canonical = (p: string, lang: 'hi' | 'en') => SITE + (lang === 'en' ? (p === '/' ? '' : p) : hi(p));
