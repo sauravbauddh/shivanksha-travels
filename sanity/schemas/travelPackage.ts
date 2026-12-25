@@ -4,6 +4,9 @@ export default defineType({
   name: 'travelPackage',
   title: 'Travel Package',
   type: 'document',
+  groups: [
+    { name: 'hindi', title: 'हिंदी (Hindi)' },
+  ],
   fields: [
     defineField({
       name: 'title',
@@ -27,6 +30,62 @@ export default defineType({
       type: 'text',
       rows: 3,
       validation: (Rule) => Rule.required().max(1000),
+    }),
+    defineField({
+      name: 'titleHi',
+      title: 'Package title in Hindi',
+      type: 'string',
+      group: 'hindi',
+    }),
+    defineField({
+      name: 'descriptionHi',
+      title: 'Short description in Hindi',
+      type: 'text',
+      rows: 3,
+      group: 'hindi',
+    }),
+    defineField({
+      name: 'durationHi',
+      title: 'Duration in Hindi (e.g. "9 रात / 10 दिन")',
+      type: 'string',
+      group: 'hindi',
+    }),
+    defineField({
+      name: 'route',
+      title: 'Route (e.g. "Haridwar · Kedarnath · Badrinath")',
+      type: 'string',
+    }),
+    defineField({
+      name: 'routeHi',
+      title: 'Route in Hindi',
+      type: 'string',
+      group: 'hindi',
+    }),
+    defineField({
+      name: 'category',
+      title: 'Category',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Char Dham', value: 'chardham' },
+          { title: 'Uttarakhand', value: 'uk' },
+          { title: 'Himachal', value: 'hp' },
+        ],
+        layout: 'radio',
+      },
+      description: 'Used for the filters on the Packages page. Left empty, it is guessed from the title.',
+    }),
+    defineField({
+      name: 'guides',
+      title: 'Destination guides on this route',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          'yamunotri','gangotri','kedarnath','badrinath','tungnath','chopta','auli','haridwar','rishikesh','devprayag','valley-of-flowers','manali',
+        ].map((v) => ({ title: v, value: v })),
+      },
+      description: 'Links the package to the destination guide pages. Left empty, it is guessed from the itinerary.',
     }),
     defineField({
       name: 'mainImage',
@@ -78,7 +137,7 @@ export default defineType({
       name: 'price',
       title: 'Starting Price',
       type: 'number',
-      validation: (Rule) => Rule.required().positive(),
+      validation: (Rule) => Rule.positive(),
     }),
     defineField({
       name: 'destinations',
@@ -103,6 +162,20 @@ export default defineType({
       title: 'Exclusions',
       type: 'array',
       of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'inclusionsHi',
+      title: 'Inclusions in Hindi (same order as English)',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'hindi',
+    }),
+    defineField({
+      name: 'exclusionsHi',
+      title: 'Exclusions in Hindi (same order as English)',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'hindi',
     }),
     defineField({
       name: 'itinerary',
@@ -136,6 +209,8 @@ export default defineType({
               validation: (Rule) => Rule.required(),
               description: 'Detailed description of activities for this day',
             },
+            { name: 'titleHi', title: 'Day title in Hindi', type: 'string' },
+            { name: 'descriptionHi', title: 'Day description in Hindi', type: 'text', rows: 5 },
             {
               name: 'meals',
               title: 'Meals Included',

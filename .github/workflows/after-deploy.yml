@@ -1,0 +1,39 @@
+# Guardrail after merge: when Vercel finishes a production deploy, test the live site.
+# If anything fails, an issue is opened so it gets fixed (or rolled back in Vercel) right away.
+name: Live site check
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  live:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_URL: https://www.shivankshatravels.in
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test the live site
+        run: npx playwright test --project=mobile tests/pages.spec.ts
+      - name: Open an issue if the live site is broken
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Live site check failed after deploy ($(date -u +%F))" \
+            --body "The checks against https://www.shivankshatravels.in failed after the latest production deploy. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. To undo quickly: Vercel → Deployments → previous deployment → Instant Rollback."
