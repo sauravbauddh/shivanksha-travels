@@ -42,6 +42,16 @@ for (const path of STATIC_PAGES) {
       const noAlt = await page.locator('img:not([alt])').count();
       expect(noAlt, 'images without alt').toBe(0);
 
+      // No photo spills out of its frame (e.g. a full-width photo covering the hero).
+      const spills = await page.evaluate(() =>
+        [...document.querySelectorAll('main img')].flatMap((img) => {
+          const r = img.getBoundingClientRect();
+          const p = img.parentElement!.getBoundingClientRect();
+          return r.width > p.width + 2 || r.height > p.height + 2 ? [`${img.getAttribute('src')?.slice(0, 60)} ${Math.round(r.width)}x${Math.round(r.height)} in ${Math.round(p.width)}x${Math.round(p.height)}`] : [];
+        })
+      );
+      expect(spills, 'images larger than their frame').toEqual([]);
+
       // Nothing sticks out sideways on phones or desktops.
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(1);
