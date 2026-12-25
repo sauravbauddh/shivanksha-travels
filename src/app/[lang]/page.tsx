@@ -175,7 +175,6 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
               <figcaption>{tr(lang, 'हमारे यात्री, हमारी यात्रा से', 'Our yatris, on one of our yatras')}</figcaption>
             </figure>
             <div>
-              <span className="badge">{tr(lang, 'असली तस्वीरें, स्टॉक फ़ोटो नहीं', 'Real photos, not stock')}</span>
               <h3 style={{ font: '800 clamp(24px,3vw,32px)/1.4 var(--f-head),serif', color: 'var(--snow)' }}>
                 {tr(lang, 'हर सीज़न परिवार हमारे साथ देवभूमि आते हैं', 'Families travel to Devbhoomi with us every season')}
               </h3>
