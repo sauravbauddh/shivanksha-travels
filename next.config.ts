@@ -17,7 +17,9 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [360, 480, 640, 828, 1080, 1440, 1920],
+    // Next 16 only serves listed qualities; 85 keeps temple and mountain photos sharp.
+    qualities: [75, 85],
+    deviceSizes: [360, 480, 640, 828, 1080, 1440, 1920, 2560],
     imageSizes: [96, 160, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [

@@ -6,7 +6,7 @@ import Image, { type ImageLoader, type ImageProps } from 'next/image';
 const sanityLoader: ImageLoader = ({ src, width, quality }) => {
   const url = new URL(src);
   url.searchParams.set('w', String(width));
-  url.searchParams.set('q', String(quality ?? 72));
+  url.searchParams.set('q', String(quality ?? 85));
   url.searchParams.set('auto', 'format');
   url.searchParams.set('fit', 'max');
   return url.toString();
@@ -16,5 +16,5 @@ const sanityLoader: ImageLoader = ({ src, width, quality }) => {
 export function Img({ alt, ...props }: ImageProps) {
   const src = typeof props.src === 'string' ? props.src : '';
   const isSanity = src.startsWith('https://cdn.sanity.io/');
-  return <Image quality={72} {...props} alt={alt} loader={isSanity ? sanityLoader : undefined} />;
+  return <Image quality={85} {...props} alt={alt} loader={isSanity ? sanityLoader : undefined} />;
 }
