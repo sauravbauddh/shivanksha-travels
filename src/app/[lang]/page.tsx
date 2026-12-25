@@ -171,8 +171,8 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
           </div>
           <div className="real">
             <figure>
-              <Img src={photoSrc('group-banner')} alt={tr(lang, 'शिवांक्षा ट्रेवल्स के बैनर के साथ हमारे यात्री', 'Our yatris holding the Shivanksha Travels banner')} width={960} height={720} sizes="(max-width: 960px) 100vw, 560px" />
-              <figcaption>{tr(lang, 'हमारे यात्री, हमारी यात्रा से', 'Our yatris, on one of our yatras')}</figcaption>
+              <Img src={photoSrc('yatris-kedarnath')} alt={tr(lang, 'केदारनाथ मंदिर के सामने हाथ जोड़े हमारे यात्री', 'Our yatris with folded hands in front of Kedarnath temple')} width={848} height={478} sizes="(max-width: 760px) 100vw, 560px" />
+              <figcaption>{tr(lang, 'हमारे यात्री, केदारनाथ धाम में', 'Our yatris at Kedarnath Dham')}</figcaption>
             </figure>
             <div>
               <h3 style={{ font: '800 clamp(24px,3vw,32px)/1.4 var(--f-head),serif', color: 'var(--snow)' }}>

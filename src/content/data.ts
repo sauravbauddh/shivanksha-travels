@@ -434,6 +434,15 @@ export const DESTINATION_CATEGORIES: Category[] = [
 ];
 
 export const GALLERY: GalleryPhoto[] = [
+  {"photo": "yatris-kedarnath", "cat": "groups", "caption": {"hi": "केदारनाथ मंदिर के सामने हमारे यात्री", "en": "Our yatris in front of Kedarnath temple"}},
+  {"photo": "yatris-selfie", "cat": "groups", "caption": {"hi": "यात्रा शुरू होने से पहले हमारे यात्रियों की सेल्फ़ी", "en": "A yatri’s selfie with the group before the yatra"}},
+  {"photo": "yatris-family-van", "cat": "groups", "caption": {"hi": "अपनी गाड़ी के साथ शिवांक्षा ट्रेवल्स का बैनर लिए यात्री परिवार", "en": "A yatri family with the Shivanksha Travels banner by their van"}},
+  {"photo": "yatris-tourist-van", "cat": "groups", "caption": {"hi": "यात्रा पर निकलने से पहले हमारे यात्री", "en": "Our yatris ready to set off"}},
+  {"photo": "yatris-big-group", "cat": "groups", "caption": {"hi": "बड़े समूह के साथ हमारी चार धाम यात्रा", "en": "A large group on our Char Dham yatra"}},
+  {"photo": "yatris-hotel", "cat": "groups", "caption": {"hi": "होटल के बाहर बैनर के साथ हमारे यात्री", "en": "Our yatris with the banner outside their hotel"}},
+  {"photo": "yatris-van-banner", "cat": "groups", "caption": {"hi": "गाड़ी के साथ हमारे यात्रियों का समूह", "en": "A group of our yatris by their van"}},
+  {"photo": "yatris-kids", "cat": "groups", "caption": {"hi": "बच्चों के साथ यात्रा पर आया परिवार", "en": "A family travelling with their children"}},
+  {"photo": "yatris-family-six", "cat": "groups", "caption": {"hi": "होटल के बाहर छह लोगों का यात्री परिवार", "en": "A family of six outside their hotel"}},
   {
     "photo": "group-banner",
     "cat": "groups",
