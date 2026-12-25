@@ -140,11 +140,11 @@ test('every page in the sitemap loads with one H1 and a self canonical', async (
 });
 
 test('no broken photos on the main pages', async ({ page, request }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   const xml = await (await request.get('/sitemap.xml')).text();
   const pkg = [...xml.matchAll(/<loc>[^<]*?(\/packages\/[^<]+)<\/loc>/g)].map((m) => m[1]).find((p) => !p.startsWith('/en'));
   for (const path of ['/', '/packages', '/gallery', '/destinations/kedarnath', ...(pkg ? [pkg] : [])]) {
-    await page.goto(path);
+    await page.goto(path, { waitUntil: 'domcontentloaded' });
     // Bring lazy photos into view, then wait for them.
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
@@ -152,7 +152,8 @@ test('no broken photos on the main pages', async ({ page, request }) => {
         await new Promise((r) => setTimeout(r, 60));
       }
     });
-    await page.waitForLoadState('networkidle');
+    // Wait until every photo has finished (loaded or failed); photos are resized on first request.
+    await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((i) => (i as HTMLImageElement).complete), null, { timeout: 90_000 });
     const broken = await page.evaluate(() =>
       [...document.querySelectorAll('main img')].filter((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth === 0).map((i) => i.getAttribute('src'))
     );

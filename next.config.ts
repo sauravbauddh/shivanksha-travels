@@ -16,7 +16,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // WebP only: AVIF is slightly smaller but many times slower to create on a cache miss.
+    formats: ['image/webp'],
     // Next 16 only serves listed qualities; 85 keeps temple and mountain photos sharp.
     qualities: [75, 85],
     deviceSizes: [360, 480, 640, 828, 1080, 1440, 1920, 2560],
