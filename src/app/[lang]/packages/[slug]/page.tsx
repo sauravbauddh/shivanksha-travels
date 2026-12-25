@@ -69,14 +69,10 @@ export default async function PackagePage({ params }: PageProps<'/[lang]/package
   const [dur, dl] = txt(lang, p.duration);
   const places = p.guides.map((g) => DESTINATIONS.find((d) => d.slug === g)).filter((d) => !!d);
 
-  // Photos: the package's own from Sanity, topped up with the photos of the places it visits.
+  // Photos (sharp Sanity photos, then the places on the route) come ready from content.ts.
   const photos: GalleryItem[] = [p.image, ...p.gallery]
     .filter((x) => !!x)
-    .map((ph) => sanityItem(lang, ph, title));
-  for (const d of places) {
-    if (photos.length >= 3) break;
-    photos.push(localItem(lang, d.img, `${title}: ${pick(lang, d.name)}`));
-  }
+    .map((ph) => (ph.src.startsWith('/photos/') ? localItem(lang, ph.src.slice(8, -4), title) : sanityItem(lang, ph, title)));
   const inc = p.inclusions.length ? p.inclusions : DEFAULT_INC;
   const exc = p.exclusions.length ? p.exclusions : DEFAULT_EXC;
   const others = all.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3);

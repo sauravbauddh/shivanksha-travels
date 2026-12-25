@@ -228,3 +228,6 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding:20
 
 /* The round logo must never be squeezed into an oval on narrow phones. */
 .brand img{flex:none;aspect-ratio:1/1;object-fit:contain}
+
+/* 404 page: show the text for the page language only. */
+html[lang="hi"] .nf-en,html[lang="en"] .nf-hi{display:none!important}

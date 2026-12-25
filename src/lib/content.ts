@@ -121,11 +121,42 @@ function guidesFor(raw: any): string[] {
   return found;
 }
 
+// Photos narrower than this look soft on phones and laptops, so they are not shown.
+const MIN_PHOTO_WIDTH = 1200;
+const sharp = (p?: Photo): p is Photo => !!p && p.width >= MIN_PHOTO_WIDTH;
+
+// Extra high-resolution photos (public/photos, credited on /photo-credits) for packages
+// whose places have no destination guide.
+// Add entries like [/nainital/i, ['nainital']] once the photo is in public/photos and credited.
+const PLACE_PHOTOS: [RegExp, string[]][] = [];
+
+const local = (key: string, alt: string): Photo => ({ src: `/photos/${key}.jpg`, alt, width: 1440, height: 1080 });
+
+// A package's photos: its own sharp Sanity photos first, then photos of the places it visits.
+function photosFor(raw: any, title: string, guides: string[]): Photo[] {
+  const all = [photo(raw.mainImage, title), ...(raw.gallery ?? []).map((g: any) => photo(g, title))].filter((p): p is Photo => !!p);
+  const own = all.filter(sharp);
+  const keys = [
+    ...guides.flatMap((g) => {
+      const d = DESTINATIONS.find((x) => x.slug === g);
+      return d ? [d.img, ...d.more] : [];
+    }),
+    ...PLACE_PHOTOS.filter(([re]) => re.test(title)).flatMap(([, k]) => k),
+  ];
+  const places = [...new Set(keys)].map((k) => local(k, title));
+  const result = [...own, ...places];
+  // Last resort: a package with no sharp or place photo keeps its largest own photo.
+  if (!result.length && all.length) result.push([...all].sort((a, b) => b.width - a.width)[0]);
+  return result.slice(0, 8);
+}
+
 const listOf = (en?: string[], hi?: string[]): Txt[] =>
   (en ?? []).map((e, i) => ({ en: e, hi: hi?.[i] || undefined }));
 
 function toPkg(raw: any): Pkg {
   const title = raw.title as string;
+  const guides = guidesFor(raw);
+  const [image, ...gallery] = photosFor(raw, title, guides);
   return {
     slug: raw.slug?.current,
     title: { en: title, hi: raw.titleHi },
@@ -133,8 +164,8 @@ function toPkg(raw: any): Pkg {
     duration: { en: raw.duration ?? '', hi: raw.durationHi },
     route: raw.route ? { en: raw.route, hi: raw.routeHi } : undefined,
     category: category(raw),
-    image: photo(raw.mainImage, title),
-    gallery: (raw.gallery ?? []).map((g: any) => photo(g, title)).filter(Boolean) as Photo[],
+    image,
+    gallery,
     itinerary: (raw.itinerary ?? [])
       .map((d: any, i: number) => ({
         day: d.dayNumber ?? i + 1,
@@ -147,7 +178,7 @@ function toPkg(raw: any): Pkg {
     inclusions: listOf(raw.inclusions, raw.inclusionsHi),
     exclusions: listOf(raw.exclusions, raw.exclusionsHi),
     highlights: raw.highlights ?? [],
-    guides: guidesFor(raw),
+    guides,
     price: raw.price ?? undefined,
     rating: raw.rating ?? undefined,
     featured: !!raw.featured,

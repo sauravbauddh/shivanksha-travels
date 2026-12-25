@@ -12,18 +12,14 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 308);
   }
 
-  // x-lang lets pages without params (the 404 page) know the language.
-  const headers = new Headers(request.headers);
   if (pathname === '/en' || pathname.startsWith('/en/')) {
-    headers.set('x-lang', 'en');
-    return NextResponse.next({ request: { headers } });
+    return NextResponse.next();
   }
 
-  headers.set('x-lang', 'hi');
   const url = request.nextUrl.clone();
   url.pathname = `/hi${pathname === '/' ? '' : pathname}`;
   url.search = search;
-  return NextResponse.rewrite(url, { request: { headers } });
+  return NextResponse.rewrite(url);
 }
 
 export const config = {

@@ -97,7 +97,7 @@ export default async function Home({ params }: PageProps<'/[lang]'>) {
             </ul>
           </div>
           <div className="arch">
-            <Img src={photoSrc('kedarnath-rain')} alt={tr(lang, 'बादलों के बीच केदारनाथ मंदिर', 'Kedarnath temple among clouds and snow peaks')} fill priority sizes="(max-width: 960px) 90vw, 520px" />
+            <Img src={photoSrc('kedarnath-rain')} alt={tr(lang, 'बादलों के बीच केदारनाथ मंदिर', 'Kedarnath temple among clouds and snow peaks')} fill priority sizes="(max-width: 480px) 90vw, 420px" />
           </div>
         </div>
         <Ridge color="var(--gold)" />

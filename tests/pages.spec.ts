@@ -73,10 +73,10 @@ for (const path of STATIC_PAGES) {
 test('unknown pages give a styled 404 in the right language', async ({ page }) => {
   let res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('यह पेज नहीं मिला');
+  await expect(page.locator('h1 span:visible')).toHaveText('यह पेज नहीं मिला');
   res = await page.goto('/en/no-such-page');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toHaveText('This page was not found');
+  await expect(page.locator('h1 span:visible')).toHaveText('This page was not found');
   res = await page.goto('/destinations/not-a-place');
   expect(res?.status()).toBe(404);
 });
@@ -137,4 +137,25 @@ test('every page in the sitemap loads with one H1 and a self canonical', async (
     if (res?.status() !== 200 || h1 !== 1 || can !== want) bad.push(`${path}: status ${res?.status()}, h1 ${h1}, canonical ${can}`);
   }
   expect(bad).toEqual([]);
+});
+
+test('no broken photos on the main pages', async ({ page, request }) => {
+  test.setTimeout(120_000);
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const pkg = [...xml.matchAll(/<loc>[^<]*?(\/packages\/[^<]+)<\/loc>/g)].map((m) => m[1]).find((p) => !p.startsWith('/en'));
+  for (const path of ['/', '/packages', '/gallery', '/destinations/kedarnath', ...(pkg ? [pkg] : [])]) {
+    await page.goto(path);
+    // Bring lazy photos into view, then wait for them.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+    });
+    await page.waitForLoadState('networkidle');
+    const broken = await page.evaluate(() =>
+      [...document.querySelectorAll('main img')].filter((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth === 0).map((i) => i.getAttribute('src'))
+    );
+    expect(broken, `broken photos on ${path}`).toEqual([]);
+  }
 });
