@@ -225,3 +225,6 @@ footer .bot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding:20
 .clamp3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 [hidden]{display:none!important}
+
+/* The round logo must never be squeezed into an oval on narrow phones. */
+.brand img{flex:none;aspect-ratio:1/1;object-fit:contain}

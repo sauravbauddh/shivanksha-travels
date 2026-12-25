@@ -52,6 +52,11 @@ for (const path of STATIC_PAGES) {
       );
       expect(spills, 'images larger than their frame').toEqual([]);
 
+      // The round logo stays round (not squeezed into an oval).
+      for (const box of await page.locator('.brand img').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]))) {
+        expect(Math.abs(box[0] - box[1]), `logo ${box[0]}x${box[1]} must be square`).toBeLessThanOrEqual(1);
+      }
+
       // Nothing sticks out sideways on phones or desktops.
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(1);
