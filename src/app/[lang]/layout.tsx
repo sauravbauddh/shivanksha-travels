@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Eczar, Poppins } from 'next/font/google';
 import { Footer, MobileBar } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
+import { Hydrated } from '@/components/site/Hydrated';
 import { JsonLd, travelAgencyLd } from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/config/site';
 import { getPackages } from '@/lib/content';
@@ -58,6 +59,7 @@ export default async function LangLayout({ children, params }: LayoutProps<'/[la
         <main id="main">{children}</main>
         <Footer lang={lang} packages={packages} />
         <MobileBar lang={lang} />
+        <Hydrated />
       </body>
     </html>
   );
